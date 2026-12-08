@@ -1,0 +1,18 @@
+{%extends "layouts/base.njk" %}
+
+{% block title %}IMAeats{% endblock %}
+
+{% block content %}
+{% from "partials/place-card.njk" import placeCard %}
+
+<p class="eyebrows">Showing {{ places | length }} results</p>
+
+<div class="results-list">
+    {% for place in places %}
+    {{ placeCard(place) }}
+    {% else %}
+    <p>No places yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layouts/other.njk" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="login-signup-main">
+  <h1>Want to add a review or a new spot?</h1>
+  <hr class="spaced-hr">
+  <div class="login-signup-form">
+
+    <div class="login-form">
+      <p>Already have an account?</p>
+      <h2>Log In</h2>
+      <form method="POST" action="/authenticate">
+        <input type="text" name="username" placeholder="Username" autocomplete="off" />
+        <input type="password" name="pass" placeholder="Password" autocomplete="off" />
+        <input type="submit" value="Login" class="red-button" />
+    </div>
+    </form>
+
+
+    <div class="signup-form">
+      <p>don't have an account yet?</p>
+      <h2>Make an Account</h2>
+      <form method="POST" action="/register">
+        <input type="text" name="username" placeholder="Username" autocomplete="off" />
+        <input type="password" name="pass" placeholder="Password" autocomplete="off" />
+        <input type="submit" value="Make an Account" class="red-button" />
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+
+
+{% endblock %}

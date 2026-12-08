@@ -1,0 +1,70 @@
+{# this used to be home.njk #}
+{# i have made it a layout template #}
+<html>
+
+<head>
+  {# it is a placeholder to inject some html depending on the page #}
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="/style.css" />
+
+  {# Leaflet/MAP script #}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/main.js" defer></script>
+
+  {# connect to google fonts #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  {% block extrastylesheet %}
+  {% endblock %}
+</head>
+
+<body>
+  <main>
+
+    <div class="map-contents">
+      <section class="side-panel">
+        <div class="side-panel-contents">
+          <div class="side-panel-nav-container">
+            <nav>
+              <h3 class="wordmark"><a href="/">IMAeats</a></h3>
+              <div class="links">
+                <a href="/">Map</a>
+                <a href="/about">About</a>
+                <a href="/about#submit-main">Submit</a>
+                {# NEW: check if user is logged in, otherwise show log out #}
+                {% if loggedIn %}<a href="/profile/{{ id }}">
+                  <img src="/uploads/circle-user-round.svg" alt="profile" />
+                </a>
+                {% else %}<div>
+                  <a class="profile-icon" href="/login">
+                    <img src="/uploads/circle-user-round.svg" alt="profile" />
+                  </a>
+                </div>
+                {% endif %}
+              </div>
+            </nav>
+
+
+          </div>
+          <div class="checkerboard-map"></div>
+          {% block content %}
+          {%endblock %}
+
+        </div>
+
+      </section>
+      <section class="map-panel">
+        <div id="map"></div>
+
+      </section>
+
+    </div>
+
+
+  </main>
+</body>
+
+</html>

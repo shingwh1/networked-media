@@ -1,0 +1,31 @@
+{% macro placeCard(place) %}
+<article class="place-card">
+    <div class="place-image">
+        {# remove this line when i add image upload? maybe not require image #}
+        {%if place.image %}
+        <img src="{{place.image}}" alt="{{place.name}}" />
+        {% else %}
+        <div class="no-image">{{ place.name}}</div>
+        {# this shows up as plain text amove the title #}
+        {% endif %}
+
+    </div>
+
+    <div class="place-info">
+        <h2 class="place-title"><a href="/place/{{ place._id }}">{{ place.name}} </a></h2>
+        <p class="place-tags">
+            {% for tag in (place.type or []).concat(place.cuisine or []) %}
+            <span class="individual-tag">{{ tag }}</span>
+            {% endfor %}
+        </p>
+        <p class="place-detail"><img src="/uploads/map-pin.svg" class="icon" /> {{ place.location }}</p>
+        <p class="place-detail"><img src="/uploads/person-walking.svg" class="icon" />{{ place.distance }} min away</p>
+        <p class="place-detail"><img src="/uploads/star.svg" class="icon" /> {{ place.averageRating or place.rating }} /
+            5</p>
+        <p class="event-detail">
+            Posted by <a href="/profile/{{ place.userId }}">{{ place.username }}</a>
+        </p>
+    </div>
+</article>
+<hr>
+{% endmacro %}

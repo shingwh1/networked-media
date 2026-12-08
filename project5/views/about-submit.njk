@@ -1,0 +1,158 @@
+{%extends "layouts/other.njk" %}
+
+{% block title %}About{% endblock %}
+
+{# main container in template already has 24px padding each side #}
+{% block content %}
+<div class="about-submit-main">
+    <section class="about-main">
+        <h1>About the creation of IMAeats</h1>
+        <p>
+            Have you ever gone to the gym before Networked Media class and wanted to find something to eat afterwards,
+            and its great for the first few weeks but then you start to get bored of where you go everytime, but you
+            also have no idea where to go because there are so many choices around you, so you get stuck in the paradox
+            of choice and end up going to the same place over and over even though you want to try something new? Me
+            too!
+        </p>
+        <br>
+
+        <p>
+            We are surrounded by so many options in Downtown BK that sometime's it's hard to ffigure out what you want.
+            IMAeats bridges this gap by recording recommendations from other people on the floor. IMAeats was made to
+            recommend
+            closeby food or snack places that fellow students like.
+
+        </p>
+    </section>
+
+    <hr class="spaced-hr">
+
+    {# submission form section #}
+    <section id="submit-main">
+        <div class="submit-form-container">
+            <h1>Submit your IMAeats rec!</h1>
+            {% if loggedIn %}
+            <div class="submit-form-only">
+                <form method="POST" action="/submitted" enctype="multipart/form-data">
+
+                    {# address of the place #}
+                    <label for="placeName">Place Name</label>
+                    <div class="autocomplete">
+                        <input type="text" id="placeName" name="placeName" autocomplete="off" placeholder="Name"
+                            required />
+                        <ul id="suggestions" class="suggestions"></ul>
+                    </div>
+                    <p id="place-hint" class="eyebrows">Start typing and pick the place from the list</p>
+                    {# autofill #}
+                    <label for="location">Address</label>
+                    <input type="text" id="location" name="location" placeholder="eg. 123 Jay St" required />
+
+                    <input type="hidden" name="lat" id="lat" />
+                    <input type="hidden" name="lng" id="lng" />
+
+                    {# end of address autofill #}
+                    <label for="distance">Minutes from IMA/ITP</label>
+                    <input type="number" name="distance" placeholder="eg. 5 minutes" required />
+
+                    {# food type check boxes #}
+                    <fieldset>
+                        <legend>Food type:</legend>
+
+                        <div>
+                            <input type="checkbox" id="fastfood" name="type" value="Fast Food" />
+                            <label for="fastfood">Fast Food</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="resto" name="type" value="Restaurant/Sitdown" />
+                            <label for="resto">Restaurant/Sit Down place</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="cafe" name="type" value="Cafe" />
+                            <label for="cafe">Cafe</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="drinks" name="type" value="Drink Shop" />
+                            <label for="drinks">Drink shop</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="dessert" name="type" value="Dessert" />
+                            <label for="dessert">Dessert</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="bar" name="type" value="Bar" />
+                            <label for="bar">Bar</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="truck" name="type" value="Food Truck" />
+                            <label for="truck">Food Truck</label>
+                        </div>
+                    </fieldset>
+
+                    {# cuisine check boxes #}
+                    <fieldset>
+                        <legend>Cuisine:</legend>
+
+                        <div>
+                            <input type="checkbox" id="notApplicable" name="cuisine" value="Not Applicable" />
+                            <label for="notApplicable">Not Applicable</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="sea" name="cuisine" value="East/Southeast Asian" />
+                            <label for="sea">East/Southeast Asian</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="mesca" name="cuisine" value="South Asian/Middle Eastern" />
+                            <label for="mesca">South Asian/Middle Eastern</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="ece" name="cuisine" value="European & Mediterranean" />
+                            <label for="ece">European & Mediterranean</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="na" name="cuisine" value="North American" />
+                            <label for="na">North American</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="latam" name="cuisine" value="Latin American" />
+                            <label for="latam">Latin American</label>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" id="african" name="cuisine" value="African" />
+                            <label for="african">African</label>
+                        </div>
+                    </fieldset>
+
+                    {# Rating #}
+                    <p>Rating: <output id="rating-value"></output></p>
+
+                    <div>
+                        <input type="range" id="rating" name="rating" min="0" max="5" step="0.5" />
+                    </div>
+
+                    <textarea name="review" placeholder="what do you think of the place?" required></textarea>
+                    <label for="image">Photo (optional)</label>
+                    <input type="file" id="image" name="image" accept="image/*" />
+                    <input type="submit" value="Submit" class="red-button" />
+                </form>
+            </div>
+            {%else %}
+            <p>You're not logged in yet! click <a href="/login">here</a> to login!</p>
+            {%endif %}
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

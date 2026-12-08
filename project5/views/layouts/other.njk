@@ -1,0 +1,54 @@
+{# alt full page non map layout for other pages #}
+<html>
+
+<head>
+    {# it is a placeholder to inject some html depending on the page #}
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/main.js"></script>
+
+    {# connect to google fonts #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    {% block extrastylesheet %}
+    {% endblock %}
+</head>
+
+<body>
+    <main class="other-main">
+        <div class="other-nav">
+            <nav>
+                <h3 class="wordmark"><a href="/">IMAeats</a></h3>
+                <div class="other-links">
+                    <a href="/">Map</a>
+                    <a href="/about">About</a>
+                    <a href="/about#submit-main">Submit</a>
+                    {# NEW: check if user is logged in, otherwise show log out #}
+                    {% if loggedIn %}<a href="/profile/{{ id }}">
+                        <img src="/uploads/circle-user-round.svg" alt="profile" />
+                    </a>
+                    {% else %}<div>
+                        <a class="profile-icon" href="/login">
+                            <img src="/uploads/circle-user-round.svg" alt="profile" />
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+        <div class="checkerboard"></div>
+        <div class="other-main-container">
+
+            {% block content %}
+            {%endblock %}
+
+        </div>
+
+
+
+    </main>
+</body>
+
+</html>

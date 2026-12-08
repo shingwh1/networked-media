@@ -1,0 +1,574 @@
+/* next to each selector, write what each of the rules do based on the values they are assigned */
+/* colors
+red: #c22d19
+blue: #202eab
+grey: #6e6e6e */
+
+@font-face {
+  font-family: "Monata-Reg";
+  src: url("/uploads/monata.regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Stack-Sans";
+  src: url("/uploads/StackSansText-VariableFont_wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Fustat";
+  src: url("/uploads/Fustat-VariableFont_wght.ttf") format("truetype");
+}
+
+body {
+  font-family: "Fustat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  color: black;
+}
+
+body p {
+  max-width: 60%;
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Stack-Sans", sans-serif;
+  font-weight: normal;
+  margin-bottom: 4px;
+}
+
+h1 {
+  letter-spacing: auto;
+  font-size: 3em;
+}
+
+h2 {
+  letter-spacing: auto;
+  font-size: 2em;
+}
+
+h3 {
+  font-size: 1em;
+}
+
+hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #b5b5b5;
+}
+
+.hr-bold {
+  width: 100%;
+  border: none;
+  border-top: 1px solid black;
+}
+
+.spaced-hr {
+  margin-top: 44px;
+}
+
+a {
+  color: black;
+}
+
+.eyebrows {
+  color: #6e6e6e;
+}
+
+.blue-text {
+  color: #1329ed;
+}
+
+.red-text {
+  color: #f71307;
+}
+
+/* buttons */
+.bw-button,
+.bw-button a {
+  border: 1px solid black;
+  padding: 2px 6px;
+  background-color: black;
+
+  width: fit-content;
+  display: inline-block;
+  /* text-decoration: none; */
+  color: white;
+}
+
+.blue-button {
+  border: 1px solid #1329ed;
+  padding: 2px 6px;
+
+  width: fit-content;
+  display: inline-block;
+  color: #1329ed;
+}
+
+.red-button {
+  border: 1px solid #f71307;
+  padding: 2px 6px;
+  background-color: #f71307;
+
+  width: fit-content;
+  display: inline-block;
+  color: white;
+  font-size: 1em;
+
+  font-family: "Fustat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+}
+
+.wordmark,
+.wordmark a {
+  font-family: "Stack-Sans", serif;
+  text-decoration: none;
+  font-weight: 600;
+  color: black;
+  /* padding: 0rem 0rem 0rem 1rem; */
+}
+
+body {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  margin: 0;
+}
+
+.map-contents {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  grid-template-rows: 100%;
+  flex-direction: row;
+  flex-grow: 1;
+  height: 100%;
+}
+
+.side-panel {
+  background-color: white;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.side-panel-nav-container {
+  width: 100%;
+}
+
+.side-panel-nav-container nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 0;
+}
+
+.side-panel-nav-container nav .links,
+.links a {
+  display: flex;
+  flex-direction: row;
+  justify-content: center; /* center the row */
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  color: black;
+}
+
+.map-panel {
+  position: relative;
+  /* background-color: green; */
+}
+
+/* MAP STUFF */
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+#map .leaflet-popup-content-wrapper {
+  background: white;
+  border-radius: 0px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  padding: 4px;
+}
+
+#map .leaflet-popup-content {
+  font-family: "Fustat", sans-serif;
+}
+
+#map .leaflet-popup-content b {
+  font-family: "Stack-Sans", sans-serif;
+}
+
+.side-panel-contents {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  background-color: white;
+  min-height: 0; /* scroll */
+  padding: 0 28px; /* inner spacing */
+  gap: 20px;
+}
+
+.results-list {
+  /* NEW (or update it if you kept the earlier one) */
+  flex-grow: 1; /* fill the space left under the nav */
+  min-height: 0; /* allows it to be shorter than its content */
+  overflow-y: auto; /* scroll when the cards don't fit */
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 24px;
+
+  overflow-x: hidden;
+}
+
+body > main {
+  flex-grow: 1;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: row;
+}
+
+/* OTHER CSS */
+
+.other-nav {
+  background-color: white;
+  align-items: center;
+  display: flex;
+  width: 100%;
+}
+
+.other-nav nav {
+  display: flex;
+  align-items: center; /* text and links line up vertically */
+  justify-content: space-between; /* visits on the left, links on the right */
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px 0;
+  box-sizing: border-box; /* keeps the padding from making it wider than the bar */
+}
+
+.other-nav a {
+  text-decoration: none;
+  color: black;
+}
+
+.other-main {
+  flex-grow: 1;
+  min-height: 100vh;
+  height: auto;
+  width: 80%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.other-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.other-links img {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.other-main-container {
+  background-color: white;
+  width: 80%;
+  margin: 0 auto;
+  padding-bottom: 80px;
+  padding-top: 40px;
+}
+
+/* LOGIN/SIGNUP */
+.signup-form {
+  /* background-color: rebeccapurple; */
+  width: 100%;
+  height: 100%;
+}
+
+.login-signup-form {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 54px;
+}
+
+/* suggested adress list */
+.autocomplete {
+  position: relative;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10; /* above the rest of the form */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: white;
+  border: 1px solid #ddd6d0;
+  border-radius: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.suggestions:empty {
+  display: none; /* hide the box when there are no suggestions */
+}
+
+.suggestions li {
+  display: flex;
+  flex-direction: column; /* name on top, address under it */
+  gap: 2px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.suggestions li:hover {
+  background: #f3f0ec;
+}
+
+.suggestions li span {
+  font-size: 0.85rem;
+  color: #6b5b5b;
+}
+
+/* PLACE detail page */
+
+.place-page {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.place-title a,
+.card-link {
+  color: inherit; /* keep the card's colours instead of link blue */
+  text-decoration: none;
+}
+
+.place-title a:hover {
+  text-decoration: underline;
+}
+
+.place-header {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.place-header-info {
+  flex: 1;
+}
+
+.place-header-info p {
+  max-width: none;
+}
+
+.place-header-image {
+  width: 30%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border: 1px solid black;
+}
+
+.place-list {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* home card styling */
+
+/* NEW: place card layout: image left, info right */
+.place-card {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  background: white;
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); */
+  flex-shrink: 0; /* don't squash cards in the scrolling list */
+}
+
+.place-image {
+  flex: 0 0 30%; /* image takes 40% of the card */
+  min-width: 0;
+  aspect-ratio: 1/1;
+  align-self: flex-start;
+  overflow: hidden;
+}
+
+.place-image img,
+.no-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crop instead of stretching */
+  display: block;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+}
+
+.place-image img {
+  object-fit: cover;
+}
+
+.place-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.place-title {
+  margin: 0;
+}
+
+.place-tags {
+  display: flex;
+  flex-wrap: wrap; /* tags wrap onto a new line if they don't fit */
+  gap: 6px; /* space between tags */
+  margin: 0;
+}
+
+.individual-tag {
+  border: 1px solid #f71307;
+  color: #f71307;
+  padding: 2px 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.place-tags,
+.place-detail {
+  margin: 0;
+}
+
+.place-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.review-image {
+  width: 30%;
+  height: auto;
+  margin-bottom: 36px;
+}
+
+/* PROFILE STUFF */
+.profile-main {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.profile-main p {
+  max-width: none;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 24px;
+}
+
+.profile-buttons {
+  margin-top: 24px;
+}
+
+.profile-reviews {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-contents {
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ABOUT SUBMIT  */
+
+.about-submit-main {
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+form fieldset {
+  margin-bottom: 24px;
+  max-width: 40%;
+}
+
+form fieldset label {
+  display: inline;
+}
+
+form input:not([type="checkbox"]):not([type="range"]):not([type="submit"]),
+form select {
+  display: block;
+  margin-bottom: 24px;
+  border-radius: 0;
+  border: 1px solid black;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+textarea {
+  width: 50%;
+  display: block;
+  margin-top: 0px;
+  margin-bottom: 24px;
+  height: 8em;
+
+  border-radius: 0;
+  border: 1px solid black;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* checkerboard */
+.checkerboard {
+  background: repeating-conic-gradient(#f71307 0 25%, #0000 0 50%) 50% / 4em 4em;
+
+  height: 100px;
+  align-self: center;
+  width: 80%;
+  margin: 0 auto 40 px;
+  flex-shrink: 0;
+}
+
+.checkerboard-map {
+  background: repeating-conic-gradient(#f71307 0 25%, #0000 0 50%) 50% / 3.5em
+    3.5em;
+
+  height: 100px;
+  align-self: center;
+  width: 100%;
+  margin: 0 auto 40 px;
+  flex-shrink: 0;
+}

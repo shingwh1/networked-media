@@ -1,0 +1,54 @@
+{% extends "layouts/other.njk" %}
+
+{% block title %}Your Profile{% endblock %}
+
+{% block content %}
+<div class="profile-main">
+  <div class="profile-information">
+    <p class="eyebrows">Since {{ createdAt | datetime("monthYear") }}</p>
+    <h1>{{ profileName }}</h1>
+    <div class="profile-buttons">
+      <a href="/logout" class="red-button">Logout</a>
+      <p class="red-button">Edit profile</p>
+
+    </div>
+
+  </div>
+  <div class="profile-stats">
+    <div class="reviews-written">
+      <p class="eyebrows">Reviews</p>
+      <h1>{{ reviewCount }} </h1>
+
+    </div>
+    <div class="places-added">
+      <p class="eyebrows">Places added</p>
+      <h1>{{ submissions | length }}</h1>
+
+    </div>
+  </div>
+
+</div>
+<div class="profile-reviews">
+  <div class="review-contents">
+    <h2>Reviews <span class="eyebrows">({{ reviewCount }})</span></h2>
+    <hr class="hr-bold">
+    {% for review in reviews %}
+    <div class="review">
+      <p class="eyebrows">{{ review.timestamp | datetime }}</p>
+      <h3><a href="/place/{{ review.placeId }}">{{ review.placeName }}</a></h3>
+      <p class="place-detail"><img src="/uploads/star.svg" class="icon" /> {{ review.rating }} / 5</p>
+      {% if review.review %}<p>{{ review.review }}</p>{% endif %}
+      {% if review.image %}
+      <img class="review-image" src="{{ review.image }}" alt="photo of {{ review.placeName }}" />
+      {% endif %}
+      <hr>
+    </div>
+    {% else %}
+    <p class="review">No reviews yet.</p>
+    {% endfor %}
+
+
+  </div>
+
+</div>
+{% endblock %}

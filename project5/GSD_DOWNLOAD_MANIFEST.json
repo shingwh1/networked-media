@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-04T20:23:52.933Z",
+  "source": {
+    "repo": "samheckle/networked-media-fa-26",
+    "ref": "main",
+    "path": "class_25"
+  },
+  "mode": "scan_and_download",
+  "rescueMode": false,
+  "part": null,
+  "manifestScope": "download",
+  "lfsPointers": [],
+  "submodules": [],
+  "failedPaths": [],
+  "scanWarnings": [],
+  "filesTotal": 13
+}
